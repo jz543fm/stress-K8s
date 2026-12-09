@@ -55,13 +55,13 @@ cronjob:
   ttlSecondsAfterFinished: 300
 
 # Resource configuration
-#resources:
-#  requests:
-#    cpu: "500m"
-#    memory: "64Mi"
-#  limits:
-#    cpu: "1"
-#    memory: "256Mi"
+resources:
+  requests:
+    cpu: "500m"
+    memory: "64Mi"
+  limits:
+    cpu: "1"
+    memory: "256Mi"
 
 # Node scheduling
 nodeSelector: {}
