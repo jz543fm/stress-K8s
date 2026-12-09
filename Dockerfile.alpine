@@ -1,0 +1,19 @@
+FROM alpine:latest
+
+WORKDIR /usr
+
+ARG STRESS_VERSION=1.0.7
+
+RUN apk add --no-cache ca-certificates curl bash nmap \
+    && apk add --no-cache --virtual .build-deps g++ make autoconf automake \
+    && curl -fsSL "https://github.com/resurrecting-open-source-projects/stress/releases/download/${STRESS_VERSION}/stress-${STRESS_VERSION}.tar.gz" -o /tmp/stress.tar.gz \
+    && tar -xzf /tmp/stress.tar.gz -C /tmp \
+    && ( \
+        cd "/tmp/stress-${STRESS_VERSION}" \
+        && ./autogen.sh \
+        && ./configure \
+        && make -j"$(nproc)" \
+        && make install \
+    ) \
+    && apk del .build-deps \
+    && rm -rf "/tmp/stress-${STRESS_VERSION}" /tmp/stress.tar.gz

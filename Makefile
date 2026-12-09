@@ -1,15 +1,28 @@
-build:
+DISTRO ?= ubuntu
+IMAGE ?= $(DISTRO)-stress
+DOCKER_USER ?= 
+REMOTE_TAG ?= $(DOCKER_USER)/$(IMAGE):latest
 
-	docker build  -t ubuntu-stress .
+.PHONY: build exec tag push build-all push-all
+
+build:
+	docker build -f Dockerfile.$(DISTRO) -t $(IMAGE) .
 
 exec:
-
-	docker run -it -u root ubuntu-stress bash
+	docker run -it --rm -u root $(IMAGE) bash
 
 tag:
+	docker tag $(IMAGE) $(REMOTE_TAG)
 
-	docker tag ubuntu-stress <your_docker_repo>
+push: tag
+	docker push $(REMOTE_TAG)
 
-push:
+build-all:
+	$(MAKE) build DISTRO=ubuntu
+	$(MAKE) build DISTRO=debian
+	$(MAKE) build DISTRO=alpine
 
-	docker push  <your_docker_repo>
+push-all:
+	$(MAKE) push DISTRO=ubuntu
+	$(MAKE) push DISTRO=debian
+	$(MAKE) push DISTRO=alpine

@@ -1,0 +1,28 @@
+FROM ubuntu:latest
+
+WORKDIR /usr
+
+ARG STRESS_VERSION=1.0.7
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        nmap \
+        memtester \
+        g++ \
+        make \
+        autoconf \
+        automake \
+    && curl -fsSL "https://github.com/resurrecting-open-source-projects/stress/releases/download/${STRESS_VERSION}/stress-${STRESS_VERSION}.tar.gz" -o /tmp/stress.tar.gz \
+    && tar -xzf /tmp/stress.tar.gz -C /tmp \
+    && ( \
+        cd "/tmp/stress-${STRESS_VERSION}" \
+        && ./autogen.sh \
+        && ./configure \
+        && make -j"$(nproc)" \
+        && make install \
+    ) \
+    && apt-get purge -y --auto-remove curl g++ make autoconf automake \
+    && rm -rf /var/lib/apt/lists/* "/tmp/stress-${STRESS_VERSION}" /tmp/stress.tar.gz
