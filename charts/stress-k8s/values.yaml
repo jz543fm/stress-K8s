@@ -1,0 +1,92 @@
+# General configuration
+nameOverride: ""
+fullnameOverride: ""
+
+# Workload mode: job or daemonset
+workload:
+  type: job
+
+# Container image
+image:
+  repository: lostcauze7/ubuntu-stress
+  tag: latest
+  pullPolicy: Never
+
+# Stress test configuration https://linux.die.net/man/1/stress
+stress:
+  cpu: 1
+  timeout: 30
+  memory: ""
+  vmWorkers: 1
+  vmBytes: "128M"
+  ioWorkers: 0
+  hddWorkers: 0
+  hddBytes: "1G"
+  # New stress(1) options (commented out when not used by default):
+  # backoff: 0        # --backoff N: wait factor of N microseconds before work begins
+  # vmStride: 4096    # --vm-stride B: touch a byte every B bytes (default 4096)
+  # vmHang: 0         # --vm-hang N: sleep N secs before free (0 = no sleep)
+  # vmKeep: false     # --vm-keep: redirty memory instead of freeing and reallocating
+  # hddNoclean: false # --hdd-noclean: do not unlink files created by hdd workers
+  # quiet: false      # --quiet: do not emit informational messages
+  # verbose: false    # --verbose: show more informational messages
+
+# Job configuration
+job:
+  backoffLimit: 0
+  activeDeadlineSeconds: 60
+  ttlSecondsAfterFinished: 300
+  completions: 1
+  parallelism: 1
+
+# Workload mode: job, daemonset, or cronjob
+workload:
+  type: job
+
+# CronJob configuration (used when workload.type is "cronjob")
+cronjob:
+  schedule: "0 * * * *" # Every hour at minute 0
+  concurrencyPolicy: Forbid # Allow, Forbid, or Replace
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  backoffLimit: 0
+  activeDeadlineSeconds: 60
+  ttlSecondsAfterFinished: 300
+
+# Resource configuration
+#resources:
+#  requests:
+#    cpu: "500m"
+#    memory: "64Mi"
+#  limits:
+#    cpu: "1"
+#    memory: "256Mi"
+
+# Node scheduling
+nodeSelector: {}
+
+# Example:
+# nodeSelector:
+#   kubernetes.io/hostname: kind-worker
+
+#tolerations: []
+#affinity: {}
+
+# Pod configuration
+pod:
+  restartPolicy: Never
+
+# Container security
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  allowPrivilegeEscalation: false
+  privileged: false
+  capabilities:
+    drop:
+      - ALL
+
+# Service account
+serviceAccount:
+  create: false
+  name: ""
