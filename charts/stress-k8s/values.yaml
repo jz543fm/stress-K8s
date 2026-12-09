@@ -3,7 +3,7 @@ nameOverride: ""
 fullnameOverride: ""
 namespace: ""
 
-# Workload mode: job or daemonset
+# Workload mode: job, daemonset, or cronjob - default is a job
 workload:
   type: job
 
@@ -39,10 +39,6 @@ job:
   ttlSecondsAfterFinished: 300
   completions: 1
   parallelism: 1
-
-# Workload mode: job, daemonset, or cronjob
-workload:
-  type: job
 
 # CronJob configuration (used when workload.type is "cronjob")
 cronjob:
