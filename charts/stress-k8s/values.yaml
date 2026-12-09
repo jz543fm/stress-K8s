@@ -1,6 +1,7 @@
 # General configuration
 nameOverride: ""
 fullnameOverride: ""
+namespace: ""
 
 # Workload mode: job or daemonset
 workload:

@@ -3,6 +3,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: {{ include "stress-k8s.fullname" . }}
+  namespace: {{ include "stress-k8s.namespace" . }}
   labels:
     {{- include "stress-k8s.labels" . | nindent 4 }}
 spec:
